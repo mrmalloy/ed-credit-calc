@@ -4,68 +4,68 @@ library(shiny)
 # Define server logic required to draw a histogram
 function(input, output, session) {
 
-tot_exp <- eventReactive(input$enter, {
+tot_exp_aoc <- eventReactive(input$enter_aoc, {
   
-  input$box1 + input$otherExp
+  input$box1_aoc + input$otherExp_aoc
   
 })
     
-option1_exp <- eventReactive(input$enter, {
+option1_exp_aoc <- eventReactive(input$enter_aoc, {
   
-  if(tot_exp() - input$box5 > 4000) {
+  if(tot_exp_aoc() - input$box5_aoc > 4000) {
     
     4000
     
-  } else if (tot_exp() < input$box5) {
+  } else if (tot_exp_aoc() < input$box5_aoc) {
     
     0
   
   } else {
     
-   tot_exp() - input$box5
+   tot_exp_aoc() - input$box5_aoc
     
   }
 
                             })
 
 
-option1_taxschol <- eventReactive(input$enter, {
+option1_taxschol_aoc <- eventReactive(input$enter_aoc, {
   
-  if (tot_exp() > input$box5) {
+  if (tot_exp_aoc() > input$box5_aoc) {
     
     0  ## If expenses > scholarship, not applicable
     
   } else {
     
-    input$box5 - tot_exp()  ## otherwise total difference is taxable
+    input$box5_aoc - tot_exp_aoc()  ## otherwise total difference is taxable
     
   }
   
                                 })
 
-option1_nontaxschol <- eventReactive(input$enter, {
+option1_nontaxschol_aoc <- eventReactive(input$enter_aoc, {
   
-  if(input$box5 == 0) {
+  if(input$box5_aoc == 0) {
     
     0
     
-  } else if (tot_exp() > input$box5) {
+  } else if (tot_exp_aoc() > input$box5_aoc) {
     
-    input$box5  ## if expenses are greater than schol, all nontaxable
+    input$box5_aoc  ## if expenses are greater than schol, all nontaxable
     
-  } else if (input$box5 > tot_exp()) {
+  } else if (input$box5_aoc > tot_exp_aoc()) {
     
-    tot_exp()   ## Portion of schol. offset by tuition = nontaxable
+    tot_exp_aoc()   ## Portion of schol. offset by tuition = nontaxable
     
   }
   
                                     })
 
-option2_exp <- eventReactive(input$enter, {
+option2_exp_aoc <- eventReactive(input$enter_aoc, {
   
-  if(tot_exp() < 4000) {
+  if(tot_exp_aoc() < 4000) {
     
-    tot_exp()
+    tot_exp_aoc()
     
     } else {
     
@@ -75,62 +75,62 @@ option2_exp <- eventReactive(input$enter, {
   
                               })
 
-option2_taxschol <- eventReactive(input$enter, {
+option2_taxschol_aoc <- eventReactive(input$enter_aoc, {
 
-  if(tot_exp() < 4000) {
+  if(tot_exp_aoc() < 4000) {
 
-    input$box5
+    input$box5_aoc
     
   } else {
     
-    input$box5 - tot_exp() + 4000
+    input$box5_aoc - tot_exp_aoc() + 4000
     
   }
                                               })
 
 
-option2_nontaxschol <- eventReactive(input$enter, {
+option2_nontaxschol_aoc <- eventReactive(input$enter_aoc, {
   
-  if(option2_taxschol() == input$box5) {
+  if(option2_taxschol_aoc() == input$box5_aoc) {
     
     0
     
   } else {
     
-    input$box5 - option2_taxschol()
+    input$box5_aoc - option2_taxschol_aoc()
     
           }
   
                                   })
 
-option3_exp <- eventReactive(input$enter, {
+option3_exp_aoc <- eventReactive(input$enter_aoc, {
   
   
-  round((option1_exp() + option2_exp())/2, 0)
+  round((option1_exp_aoc() + option2_exp_aoc())/2, 0)
   
   
 })
 
-option3_taxschol <- eventReactive(input$enter, {
+option3_taxschol_aoc <- eventReactive(input$enter_aoc, {
   
-  round((option1_taxschol() + option2_taxschol())/2, 0)
+  round((option1_taxschol_aoc() + option2_taxschol_aoc())/2, 0)
 
   
 })
 
-option3_nontaxschol <- eventReactive(input$enter, {
+option3_nontaxschol_aoc <- eventReactive(input$enter_aoc, {
   
-  input$box5 - option3_taxschol()
+  input$box5_aoc - option3_taxschol_aoc()
   
 })
 
 
 
-observeEvent(input$enter, {
+observeEvent(input$enter_aoc, {
   
-  output$option1 <- renderUI({
+  output$option1_aoc <- renderUI({
     
-    if(input$studentType == "dependent") {
+    if(input$studentType_aoc == "dependent") {
       
       HTML(
         sprintf("<h5><b><p>Taxpayer's Return</b></p></h5>
@@ -141,9 +141,9 @@ observeEvent(input$enter, {
               <h5><p><b>Eligible Expenses:</b> N/A</p></h5>
               <h5><p><b>Taxable Scholarship:</b> $%s</p></h5>
               <h5><p><b>Nontaxable Scholarship:</b> $%s</p></h5>",
-                as.character(option1_exp()),
-                as.character(option1_taxschol()),
-                as.character(option1_nontaxschol())
+                as.character(option1_exp_aoc()),
+                as.character(option1_taxschol_aoc()),
+                as.character(option1_nontaxschol_aoc())
                 
                 
                 )
@@ -156,9 +156,9 @@ observeEvent(input$enter, {
         sprintf("<h5><p><b>Eligible Expenses:</b> $%s</p></h5>
               <h5><p><b>Taxable Scholarship:</b> $%s</p></h5>
               <h5><p><b>Nontaxable Scholarship:</b> $%s</p></h5>",
-                as.character(option1_exp()),
-                as.character(option1_taxschol()),
-                as.character(option1_nontaxschol())
+                as.character(option1_exp_aoc()),
+                as.character(option1_taxschol_aoc()),
+                as.character(option1_nontaxschol_aoc())
                 
         )
       )
@@ -168,9 +168,9 @@ observeEvent(input$enter, {
  
   })
     
-   output$option2 <- renderUI({
+   output$option2_aoc <- renderUI({
      
-    if (option1_exp() >= 4000)  {
+    if (option1_exp_aoc() >= 4000)  {
        
        HTML(
          sprintf(
@@ -178,7 +178,7 @@ observeEvent(input$enter, {
                 )
             )
        
-     }  else if (input$box5 == 0) {
+     }  else if (input$box5_aoc == 0) {
        
        HTML(
          sprintf(
@@ -186,7 +186,7 @@ observeEvent(input$enter, {
                 )
             )
        
-     } else if(input$studentType == "dependent") {
+     } else if(input$studentType_aoc == "dependent") {
        
        
        HTML(
@@ -198,9 +198,9 @@ observeEvent(input$enter, {
               <h5><p><b>Eligible Expenses:</b> N/A</p></h5>
               <h5><p><b>Taxable Scholarship:</b> $%s</p></h5>
               <h5><p><b>Nontaxable Scholarship:</b> $%s</p></h5>",
-                 as.character(option2_exp()),
-                 as.character(option2_taxschol()),
-                 as.character(option2_nontaxschol())
+                 as.character(option2_exp_aoc()),
+                 as.character(option2_taxschol_aoc()),
+                 as.character(option2_nontaxschol_aoc())
                  
                  
          )
@@ -212,9 +212,9 @@ observeEvent(input$enter, {
          sprintf("<h5><p><b>Eligible Expenses:</b> $%s</p></h5>
                   <h5><p><b>Taxable Scholarship:</b> $%s</p></h5>
                   <h5><p><b>Nontaxable Scholarship:</b> $%s</p></h5>",
-                  as.character(option2_exp()),
-                  as.character(option2_taxschol()),
-                  as.character(option2_nontaxschol())
+                  as.character(option2_exp_aoc()),
+                  as.character(option2_taxschol_aoc()),
+                  as.character(option2_nontaxschol_aoc())
                  
                  )
             )
@@ -223,9 +223,9 @@ observeEvent(input$enter, {
      
        })
    
-   output$option3 <- renderUI({
+   output$option3_aoc <- renderUI({
      
-     if (option1_exp() >= 4000)  {
+     if (option1_exp_aoc() >= 4000)  {
        
        HTML(
          sprintf(
@@ -233,7 +233,7 @@ observeEvent(input$enter, {
                  )
              )
        
-     }  else if (input$box5 == 0) {
+     }  else if (input$box5_aoc == 0) {
        
        HTML(
          sprintf(
@@ -249,7 +249,7 @@ observeEvent(input$enter, {
      #            )
      #      )
      #   
-     } else if(input$studentType == "dependent") {
+     } else if(input$studentType_aoc == "dependent") {
      
        HTML(
               "<h5>Option 3 Not Applicable When Student Is Dependent.</h5>"
@@ -260,9 +260,9 @@ observeEvent(input$enter, {
          sprintf("<h5><p><b>Eligible Expenses:</b> $%s</p></h5>
                   <h5><p><b>Taxable Scholarship:</b> $%s</p></h5>
                   <h5><p><b>Nontaxable Scholarship:</b> $%s</p></h5>",
-                  as.character(option3_exp()),
-                  as.character(option3_taxschol()),
-                  as.character(option3_nontaxschol())
+                  as.character(option3_exp_aoc()),
+                  as.character(option3_taxschol_aoc()),
+                  as.character(option3_nontaxschol_aoc())
                 )
             )
        
@@ -272,44 +272,44 @@ observeEvent(input$enter, {
    
    
    
-   output$opt1_result <- renderUI({
+   output$opt1_result_aoc <- renderUI({
      
-     if(is.na(opt1_sum())) {
+     if(is.na(opt1_sum_aoc())) {
        
-     } else if (opt1_sum() >= 0) {
+     } else if (opt1_sum_aoc() >= 0) {
        
        HTML(sprintf("<h5>If option 1 values are used, the taxpayer(s) will receive a net refund of $%s.</h5>",
-                    opt1_sum())
+                    opt1_sum_aoc())
        )
        
      } else {
        
        HTML(sprintf("<h5>If option 1 values are used, the taxpayer(s) will owe $%s.</h5>",
-                    abs(opt1_sum()))
+                    abs(opt1_sum_aoc()))
        )
        
      }  # end if/then
      
    })  # end renderUI
    
-   output$opt2_result <- renderUI({
+   output$opt2_result_aoc <- renderUI({
      
-     if (tot_exp() - input$box5 > 4000) {
+     if (tot_exp_aoc() - input$box5_aoc > 4000) {
        
        
-     } else if(is.na(opt2_sum())) {
+     } else if(is.na(opt2_sum_aoc())) {
        
        
-     } else if (opt2_sum() >= 0) {
+     } else if (opt2_sum_aoc() >= 0) {
        
        HTML(sprintf("<h5>If option 2 values are used, the taxpayer(s) will receive a net refund of $%s.</h5>",
-                    opt2_sum())
+                    opt2_sum_aoc())
        )
        
      } else {
        
        HTML(sprintf("<h5>If option 2 values are used, the taxpayer(s) will owe $%s.</h5>",
-                    abs(opt2_sum()))
+                    abs(opt2_sum_aoc()))
        )
        
      }  # end if/then
@@ -317,27 +317,27 @@ observeEvent(input$enter, {
    })  # end renderUI
    
    
-   output$opt3_result <- renderUI({
+   output$opt3_result_aoc <- renderUI({
      
-     if (tot_exp() - input$box5 > 4000) {
+     if (tot_exp_aoc() - input$box5_aoc > 4000) {
        
        
   #   } else if(input$otherCredits=="No") {
        
        
-     } else if(is.na(opt3_sum())) {
+     } else if(is.na(opt3_sum_aoc())) {
      
          
-     } else if(opt3_sum() >= 0) {
+     } else if(opt3_sum_aoc() >= 0) {
        
        HTML(sprintf("<h5>If option 3 values are used, the taxpayer(s) will receive a net refund of $%s.</h5>",
-                    opt3_sum())
+                    opt3_sum_aoc())
        )
        
-     } else if (opt3_sum() < 0){
+     } else if (opt3_sum_aoc() < 0){
        
        HTML(sprintf("<h5>If option 3 values are used, the taxpayer(s) will owe $%s.</h5>",
-                    abs(opt3_sum()))
+                    abs(opt3_sum_aoc()))
        )
        
      } else {
@@ -347,17 +347,17 @@ observeEvent(input$enter, {
    })  # end renderUI
    
    
-   output$opt1_best <- renderUI({
+   output$opt1_best_aoc <- renderUI({
      
-     if (is.na(opt1_sum())|is.na(opt2_sum())) {
+     if (is.na(opt1_sum_aoc())|is.na(opt2_sum_aoc())) {
        
        
        
-     } else if (!is.na(opt1_sum()) &
-                 !is.na(opt2_sum()) &
-                 (!is.na(opt3_sum()) | input$studentType == "dependent") &
-                 opt1_sum() > opt2_sum() &
-                 (opt1_sum() > opt3_sum() | input$studentType == "dependent")) {
+     } else if (!is.na(opt1_sum_aoc()) &
+                 !is.na(opt2_sum_aoc()) &
+                 (!is.na(opt3_sum_aoc()) | input$studentType_aoc == "dependent") &
+                 opt1_sum_aoc() > opt2_sum_aoc() &
+                 (opt1_sum_aoc() > opt3_sum_aoc() | input$studentType_aoc == "dependent")) {
        
        HTML("<h5>Option 1 is most advantageous for the taxpayer(s). Use these values on the return.</h5>")
        
@@ -377,21 +377,21 @@ observeEvent(input$enter, {
      
    })
    
-   output$opt2_best <- renderUI({
+   output$opt2_best_aoc <- renderUI({
      
-     if (is.na(opt1_sum())|is.na(opt2_sum())) {
+     if (is.na(opt1_sum_aoc())|is.na(opt2_sum_aoc())) {
        
        
        
-     }  else if (tot_exp() - input$box5 > 4000) {
+     }  else if (tot_exp_aoc() - input$box5_aoc > 4000) {
        
        
        
-     }  else if(!is.na(opt1_sum()) &
-                !is.na(opt2_sum()) &
-                (!is.na(opt3_sum() | input$studentType == "dependent")) &
-                opt2_sum() >= opt1_sum() &
-                (opt2_sum() >= opt3_sum() | input$studentType == "dependent")) {
+     }  else if(!is.na(opt1_sum_aoc()) &
+                !is.na(opt2_sum_aoc()) &
+                (!is.na(opt3_sum_aoc() | input$studentType_aoc == "dependent")) &
+                opt2_sum_aoc() >= opt1_sum_aoc() &
+                (opt2_sum_aoc() >= opt3_sum_aoc() | input$studentType_aoc == "dependent")) {
          
          HTML("<h5>Option 2 is most advantageous for the taxpayer(s). Use these values on the return.</h5>")
          
@@ -412,7 +412,7 @@ observeEvent(input$enter, {
    })
    
    
-   output$opt3_best <- renderUI({
+   output$opt3_best_aoc <- renderUI({
      
      # if (input$otherCredits=="No") {
      #   
@@ -420,17 +420,17 @@ observeEvent(input$enter, {
      #   
      # }  else 
        
-    if (tot_exp() - input$box5 > 4000) {
+    if (tot_exp_aoc() - input$box5_aoc > 4000) {
        
        
-     }  else if(input$studentType == "dependent") {
+     }  else if(input$studentType_aoc == "dependent") {
        
        
-     }  else if(!is.na(opt1_sum()) &
-                !is.na(opt2_sum()) &
-                !is.na(opt3_sum()) &
-                opt3_sum() >= opt1_sum() &
-                opt3_sum() >= opt2_sum()) {
+     }  else if(!is.na(opt1_sum_aoc()) &
+                !is.na(opt2_sum_aoc()) &
+                !is.na(opt3_sum_aoc()) &
+                opt3_sum_aoc() >= opt1_sum_aoc() &
+                opt3_sum_aoc() >= opt2_sum_aoc()) {
        
        HTML("<h5>Option 3 is most advantageous for the taxpayer(s). Use these values on the return.</h5>")
        
@@ -445,21 +445,21 @@ observeEvent(input$enter, {
 })  # end observe
 
 
-opt1_sum <- reactive({
+opt1_sum_aoc <- reactive({
   
-  input$opt1_fed + input$opt1_m1 + input$opt1_dep_fed + input$opt1_dep_m1
-  
-})
-
-
-opt2_sum <- reactive({
-  
-  input$opt2_fed + input$opt2_m1 + input$opt2_dep_fed + input$opt2_dep_m1
+  input$opt1_fed_aoc + input$opt1_m1_aoc + input$opt1_dep_fed_aoc + input$opt1_dep_m1_aoc
   
 })
 
 
-opt3_sum <- reactive({
+opt2_sum_aoc <- reactive({
+  
+  input$opt2_fed_aoc + input$opt2_m1_aoc + input$opt2_dep_fed_aoc + input$opt2_dep_m1_aoc
+  
+})
+
+
+opt3_sum_aoc <- reactive({
   
   # if(input$otherCredits == 'No') {
   #   
@@ -467,7 +467,7 @@ opt3_sum <- reactive({
   #   
   # } else {
     
-    input$opt3_fed + input$opt3_m1 + input$opt3_dep_fed + input$opt3_dep_m1 
+    input$opt3_fed_aoc + input$opt3_m1_aoc + input$opt3_dep_fed_aoc + input$opt3_dep_m1_aoc
     
   # }
   
