@@ -142,8 +142,9 @@ observeEvent(input$enter, {
               <h5><p><b>Taxable Scholarship:</b> $%s</p></h5>
               <h5><p><b>Nontaxable Scholarship:</b> $%s</p></h5>",
                 as.character(option1_exp()),
-                as.character(option1_nontaxschol()),
-                as.character(option1_taxschol())
+                as.character(option1_taxschol()),
+                as.character(option1_nontaxschol())
+                
                 
                 )
             )
@@ -198,8 +199,9 @@ observeEvent(input$enter, {
               <h5><p><b>Taxable Scholarship:</b> $%s</p></h5>
               <h5><p><b>Nontaxable Scholarship:</b> $%s</p></h5>",
                  as.character(option2_exp()),
-                 as.character(option2_nontaxschol()),
-                 as.character(option2_taxschol())
+                 as.character(option2_taxschol()),
+                 as.character(option2_nontaxschol())
+                 
                  
          )
        )
